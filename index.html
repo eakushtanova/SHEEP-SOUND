@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheep Sound — Lullaby 13.4</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheep Sound — Lullaby 13.6</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101e48;color:#fff0d9;font:16px system-ui,sans-serif}main{max-width:1920px;margin:auto;min-height:100vh;background:linear-gradient(#14295b,#142b60 65%,#0d1b40)}.scene{position:relative}.scene img{width:100%;display:block}.transport{display:flex;align-items:center;justify-content:center;gap:20px;margin:12px auto 20px}.play{border:0;border-radius:50%;width:76px;height:76px;background:#ffedcf;color:#263d75;font-size:30px;box-shadow:0 0 25px #ffe2aa55;cursor:pointer}.controls{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;padding:10px 4% 24px}.control{text-align:center;min-width:0}.knob{width:clamp(54px,8vw,130px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:conic-gradient(from 225deg,#ffedcf var(--arc),#405482 var(--arc) 270deg,transparent 270deg);padding:8px;touch-action:none;cursor:ns-resize}.face{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#eee7ef,#a6abd0);border:4px solid #273c70;box-shadow:inset 0 2px 3px #fff9;position:relative;transform:rotate(var(--angle))}.face:before{content:'';position:absolute;left:calc(50% - 3px);top:9%;width:6px;height:19%;background:#293e70;border-radius:5px}.name{font-weight:700;font-size:clamp(12px,1.5vw,24px);margin:8px 0}.value{color:#d5def8}input{width:90%;accent-color:#ffe8bd;margin-top:8px}.status{text-align:center;color:#c1cde9;font-size:13px;padding:0 12px 20px}.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 17% 20%,#ffe4a8 0,transparent 26%);opacity:0}.dream{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#c2a0ff88,transparent 65%);opacity:0;mix-blend-mode:screen}.stars{position:absolute;inset:0;pointer-events:none}.star{position:absolute;color:#fff2c9;text-shadow:0 0 10px #ffe4a0;transition:opacity .5s;animation:twinkle 3s infinite alternate}@keyframes twinkle{from{filter:brightness(.7)}to{filter:brightness(1.7)}}.cover{position:absolute;left:32%;top:74%;width:25%;height:20%;background:linear-gradient(155deg,#b6c4ee,#9daedb);border-radius:45%;filter:blur(15px);opacity:0} @media(max-width:700px){.controls{grid-template-columns:repeat(4,1fr)}}
 #flock{position:absolute;inset:0;overflow:hidden;pointer-events:none}.runner{position:absolute;width:10%;height:auto;left:0;top:0;will-change:transform}.scene #flock img{width:100%;height:auto;filter:url(#sheepMoonlight) drop-shadow(0 3px 3px #14244b55)}#sheepCount{font-variant-numeric:tabular-nums;font-weight:bold;font-size:22px}
 .scene{isolation:isolate;overflow:hidden}.scene>.dream,.scene>.glow{transition:opacity .65s ease}.scene>.dream{background:radial-gradient(ellipse at 50% 77%,#b28bff80,transparent 58%)}.scene>.glow{background:radial-gradient(ellipse at 17% 19%,#fff0c4aa,transparent 29%),radial-gradient(ellipse at 45% 77%,#dce4ff44,transparent 57%)}.stars .star{animation-duration:4.5s;line-height:1}.scene:not(.active) .star{animation-play-state:paused}.shadow-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.sheep-shadow{position:absolute;width:8%;height:2.5%;border-radius:50%;background:radial-gradient(ellipse,#18244f99 0%,#26365c55 40%,transparent 73%);will-change:transform,opacity}.scene #flock img{filter:url(#sheepMoonlight) brightness(var(--sheep-light,1)) drop-shadow(0 3px 3px #14244b55)}
@@ -248,22 +248,61 @@ main .status{font-size:max(9px,calc(var(--stage-unit)*.75))}
 main[data-mode="christmas"] .status{font-size:max(9px,calc(var(--stage-unit)*.75))}
 
 }
-</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="sheepMoonlight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.88 0.045 0.025 0 0.015  0.025 0.91 0.035 0 0.008  0.025 0.07 0.91 0 0.045  0 0 0 1 0"/></filter></defs></svg><main><div class="scene"><video id="sceneVideo" src="scene.mp4" muted playsinline preload="auto"></video><video id="sceneNext" src="scene.mp4" muted playsinline preload="auto" aria-hidden="true"></video><div class="brand"><svg viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26 Q13 8 34 15 Q59 -12 85 15 Q108 8 116 26"/></svg>sheep sound<small>LULLABY SYNTHESIZER</small></div><div class="dream"></div><div class="glow"></div><div class="stars"></div></div><div class="mode-stack"><div class="mode" aria-label="Режим"><strong aria-current="page"><svg class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 1.5C6.5 1.5 2 6.4 2 12.2 2 18.1 6.8 22 12.5 22c4.1 0 7.6-2.2 9.5-5.7C12.8 19.3 6.8 9.2 13 1.5Z"/></svg>LULLABY</strong><a href="christmas.html" title="Christmas"><svg class="mode-snow" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path id="snow-arm" d="M12 12V1.5M8.8 4.7 12 7.9 15.2 4.7"/><use href="#snow-arm" transform="rotate(60 12 12)"/><use href="#snow-arm" transform="rotate(120 12 12)"/><use href="#snow-arm" transform="rotate(180 12 12)"/><use href="#snow-arm" transform="rotate(240 12 12)"/><use href="#snow-arm" transform="rotate(300 12 12)"/></g></svg>CHRISTMAS</a></div><label class="sleep-timer" id="sleepTimerPill" for="sleepCount" data-active="false" title="Введи количество барашков и нажми Enter. 0 — выключить таймер."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 2v3M19 5l1.5 1.5"/><circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 1.5"/></svg><input id="sleepCount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="done" value="000" aria-label="Sleep timer: sheep remaining, 0 to turn off"><span>sheep</span></label></div><div class="transport"><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 Q13 6 13 10 V38 Q13 42 17 40 L39 27 Q43 24 39 21 Z"/></svg></button><span id="state"><span id="sheepCount">000</span> sheep</span><button id="reset" style="background:transparent;color:inherit;border:1px solid #8195be;border-radius:12px;padding:8px;cursor:pointer" title="Сброс настроек" aria-label="Сброс настроек"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7.3M4 4v6h6"/></svg></button></div><div class="controls" id="controls"></div><div class="status" id="status">Lullaby · нажми Play</div></main>
+
+/* v13.6 — full selected-mode preload, isolated from the 16:9 player. */
+#sheep-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#091534;color:#fff0d9;
+  opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s;overflow:auto;cursor:default!important}
+#sheep-loader *{box-sizing:border-box;cursor:default!important}
+#sheep-loader.is-ready{opacity:0;visibility:hidden;pointer-events:none}
+#sheep-loader .loader-content{width:min(90vw,540px);padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#sheep-loader .loader-brand{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-size:clamp(38px,5.4vw,82px);font-weight:900;line-height:1.04;letter-spacing:-.055em;white-space:nowrap;color:#fff0d9}
+#sheep-loader .loader-brand svg{display:block;width:clamp(75px,9vw,132px);height:30px;margin:0 auto 8px;overflow:visible}
+#sheep-loader .loader-track{position:relative;width:min(78vw,340px);height:6px;border-radius:20px;margin-top:42px;background:#53669462;overflow:visible}
+#sheep-loader .loader-fill{display:block;width:0%;height:100%;border-radius:20px;background:#fff0d6;box-shadow:0 0 8px #ffe0b5aa,0 0 15px #ffe0b540;transition:width .18s ease-out}
+#sheep-loader .loader-percent{font-family:system-ui,sans-serif;font-size:22px;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;margin:15px 0 0;line-height:1.3}
+#sheep-loader .loader-error{font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#e1e8ff;margin:20px 0 0;max-width:380px}
+#sheep-loader .loader-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#sheep-loader .loader-actions button,#sheep-loader .loader-actions a{font:600 14px system-ui,sans-serif;color:#fff0d9;background:#263b79b8;border:1px solid #aeb8e366;border-radius:24px;padding:10px 18px;text-decoration:none;cursor:pointer!important}
+#sheep-loader .loader-actions button:hover,#sheep-loader .loader-actions a:hover{background:#364d88}
+#sheep-loader [hidden]{display:none!important}
+#sheep-loader noscript{font:14px system-ui,sans-serif;margin:20px 0}
+body.sheep-static-scene .scene{background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+body.sheep-static-scene main .scene video{visibility:hidden!important}
+body.sheep-static-scene main:not([data-mode="christmas"]) .scene{background-image:url('lullaby-video-first.jpg')}
+body.sheep-static-scene main[data-mode="christmas"] .scene{background-image:url('christmas-video-first.png')}
+@media(prefers-reduced-motion:reduce){#sheep-loader,#sheep-loader .loader-fill{transition:none}}
+
+</style></head><body>
+
+<div id="sheep-loader" role="dialog" aria-modal="true" aria-label="Загрузка Sheep Sound">
+  <div class="loader-content">
+    <div class="loader-brand" aria-label="Sheep Sound"><svg viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 26 Q13 8 34 15 Q59 -12 85 15 Q108 8 116 26"/></svg>sheep sound</div>
+    <div class="loader-track" id="sheep-load-progress" role="progressbar" aria-label="Загрузка ресурсов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="loader-fill" id="sheep-load-fill"></span></div>
+    <p class="loader-percent" id="sheep-load-percent">0%</p>
+    <p class="loader-error" id="sheep-load-error" role="alert" hidden></p>
+    <div class="loader-actions" id="sheep-load-actions" hidden>
+      <button type="button" id="sheep-load-retry">Повторить</button>
+      <button type="button" id="sheep-load-continue" hidden>Открыть интерфейс</button>
+      <a href="christmas.html">Christmas</a>
+    </div>
+    <noscript>Для запуска Sheep Sound включите JavaScript в браузере.</noscript>
+  </div>
+</div>
 <script>
 (function(){
-  var report=function(text){
-    var line=document.getElementById('status');
-    if(line){line.classList.add('startup-error');line.textContent=text;}
-  };
-  window.addEventListener('error',function(event){
-    if(event.target && event.target.id==='playerCode'){
-      report('Не найден файл lullaby-13-3.js. Распакуй архив целиком рядом с этой страницей.');
-    }else if(event.message && !document.querySelector('#controls .knob')){
-      report('Не удалось запустить плеер. '+event.message);
-    }
-  },true);
+  var retry=document.getElementById('sheep-load-retry');
+  retry.onclick=function(){location.reload()};
+  window.sheepLoaderBootTimer=setTimeout(function(){
+    var box=document.getElementById('sheep-loader');
+    if(!box||box.dataset.started)return;
+    var message=document.getElementById('sheep-load-error');
+    message.textContent='Не удалось открыть файл загрузки. Проверь, что все файлы распакованы рядом со страницей.';
+    message.hidden=false;document.getElementById('sheep-load-actions').hidden=false;
+  },15000);
 })();
 </script>
-<script id="playerCode" src="./lullaby-13-3.js"></script>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="sheepMoonlight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.88 0.045 0.025 0 0.015  0.025 0.91 0.035 0 0.008  0.025 0.07 0.91 0 0.045  0 0 0 1 0"/></filter></defs></svg><main inert aria-hidden="true"><div class="scene"><video id="sceneVideo" data-load-src="scene.mp4" poster="lullaby-video-first.jpg" muted playsinline preload="none"></video><video id="sceneNext" data-load-src="scene.mp4" poster="lullaby-video-first.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="brand"><svg viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26 Q13 8 34 15 Q59 -12 85 15 Q108 8 116 26"/></svg>sheep sound<small>LULLABY SYNTHESIZER</small></div><div class="dream"></div><div class="glow"></div><div class="stars"></div></div><div class="mode-stack"><div class="mode" aria-label="Режим"><strong aria-current="page"><svg class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 1.5C6.5 1.5 2 6.4 2 12.2 2 18.1 6.8 22 12.5 22c4.1 0 7.6-2.2 9.5-5.7C12.8 19.3 6.8 9.2 13 1.5Z"/></svg>LULLABY</strong><a href="christmas.html" title="Christmas"><svg class="mode-snow" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path id="snow-arm" d="M12 12V1.5M8.8 4.7 12 7.9 15.2 4.7"/><use href="#snow-arm" transform="rotate(60 12 12)"/><use href="#snow-arm" transform="rotate(120 12 12)"/><use href="#snow-arm" transform="rotate(180 12 12)"/><use href="#snow-arm" transform="rotate(240 12 12)"/><use href="#snow-arm" transform="rotate(300 12 12)"/></g></svg>CHRISTMAS</a></div><label class="sleep-timer" id="sleepTimerPill" for="sleepCount" data-active="false" title="Введи количество барашков и нажми Enter. 0 — выключить таймер."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 2v3M19 5l1.5 1.5"/><circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 1.5"/></svg><input id="sleepCount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="done" value="000" aria-label="Sleep timer: sheep remaining, 0 to turn off"><span>sheep</span></label></div><div class="transport"><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 Q13 6 13 10 V38 Q13 42 17 40 L39 27 Q43 24 39 21 Z"/></svg></button><span id="state"><span id="sheepCount">000</span> sheep</span><button id="reset" style="background:transparent;color:inherit;border:1px solid #8195be;border-radius:12px;padding:8px;cursor:pointer" title="Сброс настроек" aria-label="Сброс настроек"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7.3M4 4v6h6"/></svg></button></div><div class="controls" id="controls"></div><div class="status" id="status">Lullaby · нажми Play</div></main>
+<script type="application/json" id="sheep-load-config">{"mode":"lullaby","video":"scene.mp4","script":"lullaby-13-3.js","audio":[],"files":{"scene.mp4":72406521,"lullaby-13-3.js":4722763},"images":["knob-face.webp","cursor-arrow.png","icons/0.png","icons/1.png","icons/2.png","icons/3.png","icons/4.png","icons/5.png","icons/6.png","lullaby-video-first.jpg"]}</script>
+<script src="./sheep-loader-13-6.js"></script>
 </body>
 </html>
